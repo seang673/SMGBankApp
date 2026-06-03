@@ -39,12 +39,12 @@ public class CustomerController {
         return ResponseEntity.ok(customerService.getPremiumCustomers());
     }
     @PostMapping("")
-    public ResponseEntity<?> createCustomer(@RequestParam String firstName, @RequestParam String lastName) {
-        return ResponseEntity.ok(customerService.createCustomer(firstName, lastName));
+    public ResponseEntity<?> createCustomer(@RequestParam String name) {
+        return ResponseEntity.ok(customerService.createCustomer(name));
     }
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateCustomer(@PathVariable Long id, @RequestParam String firstName, @RequestParam String lastName) {
-        return ResponseEntity.ok(customerService.updateCustomer(id, firstName, lastName));
+    public ResponseEntity<?> updateCustomer(@PathVariable Long id, @RequestParam String name) {
+        return ResponseEntity.ok(customerService.updateCustomer(id, name));
     }
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteCustomer(@PathVariable Long id) {

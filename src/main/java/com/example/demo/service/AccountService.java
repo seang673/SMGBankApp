@@ -25,8 +25,7 @@ public class AccountService {
     }
 
     public Account getAccountByName(String name) {
-        Customer customer = customerRepo.findByFirstName(name)
-            .or(() -> customerRepo.findByLastName(name))
+        Customer customer = customerRepo.findByName(name)
             .orElseThrow(() -> new RuntimeException("Customer not found"));
         return accountRepo.findByCustomer(customer)
             .stream()
@@ -35,13 +34,10 @@ public class AccountService {
     }
 
     public Account createAccount(String name, double balance) {
-        String[] nameParts = name.split(" ");
-        Customer customer = customerRepo.findByFirstName(nameParts[0])
-            .or(() -> customerRepo.findByLastName(nameParts[1]))
+        Customer customer = customerRepo.findByName(name)
             .orElseGet(() -> {
                 Customer newCustomer = new Customer();
-                newCustomer.setFirstName(nameParts[0]);
-                newCustomer.setLastName(nameParts.length > 1 ? nameParts[1] : "");
+                newCustomer.setName(name);
                 return customerRepo.save(newCustomer);
             });
 
@@ -53,12 +49,10 @@ public class AccountService {
         Account account = accountRepo.findById(id).orElseThrow(() -> new RuntimeException("Account not found"));
         account.setBalance(balance);
 
-        Customer customer = customerRepo.findByFirstName(name)
-            .or(() -> customerRepo.findByLastName(name))
+        Customer customer = customerRepo.findByName(name)
             .orElseGet(() -> {
                 Customer newCustomer = new Customer();
-                newCustomer.setFirstName(name);
-                newCustomer.setLastName("");
+                newCustomer.setName(name);
                 return customerRepo.save(newCustomer);
             });
 

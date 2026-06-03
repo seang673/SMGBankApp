@@ -11,8 +11,7 @@ import java.util.*;
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
     Optional<Customer> findById(Long custId);
-    Optional<Customer> findByFirstName(String firstName);
-    Optional<Customer> findByLastName(String lastName);
+    Optional<Customer> findByName(String name);
     Optional<Customer> findByFirstNameAndLastName(String firstName, String lastName);
     List<Customer> findByIsPremium(boolean isPremium);
 

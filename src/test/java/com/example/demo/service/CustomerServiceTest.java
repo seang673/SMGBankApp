@@ -42,8 +42,7 @@ class CustomerServiceTest {
         // Create a test customer
         testCustomer = new Customer();
         testCustomer.setCustId(1L);
-        testCustomer.setFirstName("Jane");
-        testCustomer.setLastName("Smith");
+        testCustomer.setName("Jane Smith");
         testCustomer.setPremium(false);
 
         // Create a test account for this customer
@@ -68,8 +67,8 @@ class CustomerServiceTest {
 
         // THEN: Verify the customer was returned correctly
         assertNotNull(result);
-        assertEquals("Jane", result.getFirstName());
-        assertEquals("Smith", result.getLastName());
+        assertEquals("Jane Smith", result.getName());
+
         assertEquals(1L, result.getCustId());
 
         // AND: Verify the repository was called
@@ -88,18 +87,18 @@ class CustomerServiceTest {
     @Test
     void testCreateCustomer_Success() {
         // GIVEN: A new customer that will be returned after save
-        Customer newCustomer = new Customer("Bob", "Johnson");
+        Customer newCustomer = new Customer("Bob Johnson");
         newCustomer.setCustId(5L);  // Simulate DB-assigned ID
 
         when(customerRepo.save(any(Customer.class))).thenReturn(newCustomer);
 
         // WHEN: Create a new customer
-        Customer result = customerService.createCustomer("Bob", "Johnson");
+        Customer result = customerService.createCustomer("Bob Johnson");
 
         // THEN: Verify the created customer
         assertNotNull(result);
-        assertEquals("Bob", result.getFirstName());
-        assertEquals("Johnson", result.getLastName());
+        assertEquals("Bob Johnson", result.getName());
+        
         assertEquals(5L, result.getCustId());
 
         // AND: Verify save was called exactly once
@@ -150,10 +149,10 @@ class CustomerServiceTest {
     @Test
     void testGetPremiumCustomers_ReturnsPremiumOnly() {
         // GIVEN: Multiple customers, some premium and some not
-        Customer premiumCustomer1 = new Customer("Alice", "Premium");
+        Customer premiumCustomer1 = new Customer("Alice Premium");
         premiumCustomer1.setPremium(true);
 
-        Customer premiumCustomer2 = new Customer("Bob", "Premium");
+        Customer premiumCustomer2 = new Customer("BobPremium");
         premiumCustomer2.setPremium(true);
 
         when(customerRepo.findByIsPremium(true))

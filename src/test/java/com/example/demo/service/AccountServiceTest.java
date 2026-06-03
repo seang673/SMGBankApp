@@ -45,8 +45,7 @@ class AccountServiceTest {
         // Create a test customer
         testCustomer = new Customer();
         testCustomer.setCustId(1L);
-        testCustomer.setFirstName("John");
-        testCustomer.setLastName("Doe");
+        testCustomer.setName("John Doe");
         testCustomer.setPremium(false);
 
         // Create a test account linked to the customer
@@ -110,7 +109,7 @@ class AccountServiceTest {
     @Test
     void testAccountName(){
         // GIVEN: We have a mock that will return an account when findByCustomer is called
-        when(customerRepo.findByFirstName("John")).thenReturn(Optional.of(testCustomer));
+        when(customerRepo.findByName("John")).thenReturn(Optional.of(testCustomer));
         when(accountRepo.findByCustomer(testCustomer)).thenReturn(java.util.List.of(testAccount));
 
         // WHEN: We call the service method to get account by name
@@ -118,10 +117,10 @@ class AccountServiceTest {
 
         // THEN: Assert the result is what we expect
         assertNotNull(result);
-        assertEquals("John", result.getCustomer().getFirstName());
+        assertEquals("John", result.getCustomer().getName());
 
         // AND: Verify that the repository methods were called with the correct parameters
-        verify(customerRepo, times(1)).findByFirstName("John");
+        verify(customerRepo, times(1)).findByName("John");
         verify(accountRepo, times(1)).findByCustomer(testCustomer);
     }
 

@@ -32,9 +32,7 @@ public class CustomerService {
     }
 
     public Customer getCustomerByName(String name) {
-        String[] nameParts = name.split(" ");
-        return customerRepository.findByFirstName(nameParts[0])
-                .or(() -> customerRepository.findByLastName(nameParts[1]))
+        return customerRepository.findByName(name)
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
     }
 
@@ -42,16 +40,15 @@ public class CustomerService {
         return customerRepository.findByIsPremium(true);
     }
 
-    public Customer createCustomer(String firstName, String lastName) {
-        Customer customer = new Customer(firstName, lastName);
+    public Customer createCustomer(String name) {
+        Customer customer = new Customer(name);
         return customerRepository.save(customer);
     }
 
-    public Customer updateCustomer(Long id, String firstName, String lastName) {
+    public Customer updateCustomer(Long id, String name) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
-        customer.setFirstName(firstName);
-        customer.setLastName(lastName);
+        customer.setName(name);
         return customerRepository.save(customer);
     }
 
