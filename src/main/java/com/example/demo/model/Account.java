@@ -1,23 +1,22 @@
 package com.example.demo.model;
+import org.springframework.data.mongodb.core.mapping.Document;
+
 import jakarta.persistence.*;
 
-@Entity
-@Inheritance(strategy = InheritanceType.JOINED)
+@Document(collection = "accounts")
 public abstract class Account {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long accNum;
+    private String accId;
 
-    @ManyToOne
-    private Customer customer;
-
+    private String customerId;
     private double balance;
+
     public Account() {
     }
 
-    public Account(Customer customer, double balance) {
-        this.customer = customer;
+    public Account(String customerId, double balance) {
+        this.customerId = customerId;
         this.balance = balance;
     }
 
@@ -28,20 +27,20 @@ public abstract class Account {
         this.balance = balance;
     }
 
-    public Long getAccNum() {
-        return accNum;
+    public String getAccId() {
+        return accId;
     }
 
-    public void setAccNum(Long accNum) {
-        this.accNum = accNum;
+    public void setAccId(String accId) {
+        this.accId = accId;
     }
 
-    public Customer getCustomer() {
-        return customer;
+    public String getCustomerId() {
+        return customerId;
     }
 
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
     }
 
     public void deposit(double amount) {

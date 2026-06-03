@@ -12,57 +12,58 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.model.Account;
+import com.example.demo.model.Customer;
+import com.example.demo.model.SavingsAccount;
 import com.example.demo.service.AccountService;
-
 @RestController
 @RequestMapping("/api/accounts")
 public class AccountController {
 
-    @Autowired
-    private AccountService accountService;
+    private final AccountService accountService;
 
-    @GetMapping("")
+    public AccountController(AccountService accountService) {
+        this.accountService = accountService;
+    }
+
+    @GetMapping
     public ResponseEntity<?> getAllAccounts() {
         return ResponseEntity.ok(accountService.getAllAccounts());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<?> getAccount(@PathVariable Long id) {
+    public ResponseEntity<?> getAccount(@PathVariable String id) {
         return ResponseEntity.ok(accountService.getAccount(id));
     }
 
-    @GetMapping("/{name}")
-    public ResponseEntity<?> getAccountByName(@PathVariable String name) {
-        return ResponseEntity.ok(accountService.getAccountByName(name));
-    }
-    @PostMapping("")
-    public ResponseEntity<?> createAccount(@RequestParam String name, @RequestParam double balance) {
-        return ResponseEntity.ok(accountService.createAccount(name, balance));
-    }
+    @PostMapping
+    public ResponseEntity<?> createAccount(
+            @RequestParam String customerId,
+            @RequestParam double balance,
+            @RequestParam String type) {
 
-    @PutMapping("/{id}")
-    public ResponseEntity<?> updateAccount(@PathVariable Long id, @RequestParam String name, @RequestParam double balance) {
-        return ResponseEntity.ok(accountService.updateAccount(id, name, balance));
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteAccount(@PathVariable Long id) {
-        accountService.deleteAccount(id);
-        return ResponseEntity.ok("Account deleted");
+        return ResponseEntity.ok(
+                accountService.createAccount(customerId, balance, type)
+        );
     }
 
     @PostMapping("/{id}/deposit")
-    public ResponseEntity<?> deposit(@PathVariable Long id, @RequestParam double amount) {
+    public ResponseEntity<?> deposit(@PathVariable String id, @RequestParam double amount) {
         return ResponseEntity.ok(accountService.deposit(id, amount));
     }
 
     @PostMapping("/{id}/withdraw")
-    public ResponseEntity<?> withdraw(@PathVariable Long id, @RequestParam double amount) {
+    public ResponseEntity<?> withdraw(@PathVariable String id, @RequestParam double amount) {
         try {
-            Account result = accountService.withdraw(id, amount);
-            return ResponseEntity.ok(result);
+            return ResponseEntity.ok(accountService.withdraw(id, amount));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteAccount(@PathVariable String id) {
+        accountService.deleteAccount(id);
+        return ResponseEntity.ok("Account deleted");
+    }
 }
+

@@ -2,19 +2,20 @@ package com.example.demo.model;
 
 import jakarta.persistence.*;
 import java.util.List;
+
+import org.springframework.data.mongodb.core.mapping.Document;
+
 import java.util.ArrayList;
 
-@Entity
+@Document(collection = "customers")
 public class Customer {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long custId;
+    private String custId;
 
     private String name;
     private boolean isPremium = false;
 
-    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Account> accounts = new ArrayList<>();
 
     public Customer() {
@@ -24,11 +25,11 @@ public class Customer {
         this.name = name;
     }
 
-    public Long getCustId() {
+    public String getCustId() {
         return custId;
     }
 
-    public void setCustId(Long custId) {
+    public void setCustId(String custId) {
         this.custId = custId;
     }
 

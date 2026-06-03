@@ -41,12 +41,12 @@ class CustomerServiceTest {
     void setUp() {
         // Create a test customer
         testCustomer = new Customer();
-        testCustomer.setCustId(1L);
+        testCustomer.setCustId("1L");
         testCustomer.setName("Jane Smith");
         testCustomer.setPremium(false);
 
         // Create a test account for this customer
-        testAccount = new CheckingsAccount(testCustomer, 5000.0);
+        testAccount = new CheckingsAccount(testCustomer.getCustId(), 5000.0);
     }
 
     /**
@@ -88,7 +88,7 @@ class CustomerServiceTest {
     void testCreateCustomer_Success() {
         // GIVEN: A new customer that will be returned after save
         Customer newCustomer = new Customer("Bob Johnson");
-        newCustomer.setCustId(5L);  // Simulate DB-assigned ID
+        newCustomer.setCustId("5L");  // Simulate DB-assigned ID
 
         when(customerRepo.save(any(Customer.class))).thenReturn(newCustomer);
 
@@ -98,8 +98,8 @@ class CustomerServiceTest {
         // THEN: Verify the created customer
         assertNotNull(result);
         assertEquals("Bob Johnson", result.getName());
-        
-        assertEquals(5L, result.getCustId());
+
+        assertEquals("5L", result.getCustId());
 
         // AND: Verify save was called exactly once
         verify(customerRepo, times(1)).save(any(Customer.class));
@@ -123,7 +123,7 @@ class CustomerServiceTest {
         when(accountRepo.findByCustomer(testCustomer)).thenReturn(List.of(testAccount));
 
         // Mock the account after withdrawal
-        Account accountAfterWithdraw = new CheckingsAccount(testCustomer, 4500.0);
+        Account accountAfterWithdraw = new CheckingsAccount(testCustomer.getCustId(), 4500.0);
         when(accountRepo.save(any(Account.class))).thenReturn(accountAfterWithdraw);
 
         // WHEN: Withdraw $500

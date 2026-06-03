@@ -3,8 +3,8 @@ package com.example.demo.model;
 public class CheckingsAccount extends Account {
     private double overdraftLimit;
 
-    public CheckingsAccount(Customer customer, double balance) {
-        super(customer, balance);
+    public CheckingsAccount(String customerId, double balance) {
+        super(customerId, balance);
         this.overdraftLimit = 500;
     }
 

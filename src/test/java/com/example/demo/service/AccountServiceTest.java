@@ -44,17 +44,17 @@ class AccountServiceTest {
     void setUp() {
         // Create a test customer
         testCustomer = new Customer();
-        testCustomer.setCustId(1L);
+        testCustomer.setCustId("1L");
         testCustomer.setName("John Doe");
         testCustomer.setPremium(false);
 
         // Create a test account linked to the customer
-        testAccount = new CheckingsAccount(testCustomer, 1000.0);
+        testAccount = new CheckingsAccount(testCustomer.getCustId(), 1000.0);
     }
 
     /**
      * EXAMPLE 1: Testing getAccount() - SUCCESSFUL CASE
-     * 
+     *
      * This demonstrates:
      * - Setting up mock behavior with when/thenReturn
      * - Calling the service method
@@ -64,17 +64,17 @@ class AccountServiceTest {
     @Test
     void testGetAccount_Success() {
         // GIVEN: We have a mock that will return an account when findById is called
-        when(accountRepo.findById(1L)).thenReturn(Optional.of(testAccount));
+        when(accountRepo.findById("1L")).thenReturn(Optional.of(testAccount));
 
         // Query account with id 1
-        Account result = accountService.getAccount(1L);
+        Account result = accountService.getAccount("1L");
 
         // THEN: Assert the queried account's balance is 1000
         assertNotNull(result);
         assertEquals(1000.0, result.getBalance());
 
         // AND: Verify that the repository method was called with the correct ID
-        verify(accountRepo, times(1)).findById(1L);
+        verify(accountRepo, times(1)).findById("1L");
 
     }
 
@@ -89,13 +89,13 @@ class AccountServiceTest {
     @Test
     void testDeposit_Success() {
         // GIVEN: We have an account and a mock that returns it, plus a saved version
-        Account accountAfterDeposit = new CheckingsAccount(testCustomer, 1500.0);
+        Account accountAfterDeposit = new CheckingsAccount(testCustomer.getCustId(), 1500.0);
 
-        when(accountRepo.findById(1L)).thenReturn(Optional.of(testAccount));
+        when(accountRepo.findById("1L")).thenReturn(Optional.of(testAccount));
         when(accountRepo.save(any(Account.class))).thenReturn(accountAfterDeposit);
 
         // WHEN: We deposit $500
-        Account result = accountService.deposit(1L, 500.0);
+        Account result = accountService.deposit("1L", 500.0);
 
         // THEN: The returned account should have the updated balance
         assertEquals(1500.0, result.getBalance());
@@ -106,32 +106,15 @@ class AccountServiceTest {
     }
 
 
-    @Test
-    void testAccountName(){
-        // GIVEN: We have a mock that will return an account when findByCustomer is called
-        when(customerRepo.findByName("John")).thenReturn(Optional.of(testCustomer));
-        when(accountRepo.findByCustomer(testCustomer)).thenReturn(java.util.List.of(testAccount));
-
-        // WHEN: We call the service method to get account by name
-        Account result = accountService.getAccountByName("John");
-
-        // THEN: Assert the result is what we expect
-        assertNotNull(result);
-        assertEquals("John", result.getCustomer().getName());
-
-        // AND: Verify that the repository methods were called with the correct parameters
-        verify(customerRepo, times(1)).findByName("John");
-        verify(accountRepo, times(1)).findByCustomer(testCustomer);
-    }
 
     @Test
     void testWithdraw(){
-        Account accountAfterWithdraw = new CheckingsAccount(testCustomer, 500.0);
+        Account accountAfterWithdraw = new CheckingsAccount(testCustomer.getCustId(), 500.0);
 
-        when(accountRepo.findById(1L)).thenReturn(Optional.of(testAccount));
+        when(accountRepo.findById("1L")).thenReturn(Optional.of(testAccount));
         when(accountRepo.save(any(Account.class))).thenReturn(accountAfterWithdraw);
 
-        Account result = accountService.withdraw(1L, 500.0);
+        Account result = accountService.withdraw("1L", 500.0);
 
         assertEquals(500.0, result.getBalance());
 
