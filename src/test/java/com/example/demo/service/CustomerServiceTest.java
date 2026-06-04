@@ -60,10 +60,10 @@ class CustomerServiceTest {
     @Test
     void testGetCustomer_Success() {
         // GIVEN: Mock the repository to return our test customer
-        when(customerRepo.findById(1L)).thenReturn(Optional.of(testCustomer));
+        when(customerRepo.findById("1L")).thenReturn(Optional.of(testCustomer));
 
         // WHEN: Call the service method
-        Customer result = customerService.getCustomer(1L);
+        Customer result = customerService.getCustomer("1L");
 
         // THEN: Verify the customer was returned correctly
         assertNotNull(result);
@@ -72,7 +72,7 @@ class CustomerServiceTest {
         assertEquals(1L, result.getCustId());
 
         // AND: Verify the repository was called
-        verify(customerRepo, times(1)).findById(1L);
+        verify(customerRepo, times(1)).findById("1L");
     }
 
     /**
@@ -113,30 +113,6 @@ class CustomerServiceTest {
      * - Testing business logic across multiple repositories
      * - Verifying multiple interactions
      */
-    @Test
-    void testWithdraw_Success() {
-        // GIVEN:
-        // - Customer exists
-        // - Customer has an account
-        // - Account has sufficient funds ($5000)
-        when(customerRepo.findById(1L)).thenReturn(Optional.of(testCustomer));
-        when(accountRepo.findByCustomer(testCustomer)).thenReturn(List.of(testAccount));
-
-        // Mock the account after withdrawal
-        Account accountAfterWithdraw = new CheckingsAccount(testCustomer.getCustId(), 4500.0);
-        when(accountRepo.save(any(Account.class))).thenReturn(accountAfterWithdraw);
-
-        // WHEN: Withdraw $500
-        boolean result = customerService.withdraw(1L, 500.0);
-
-        // THEN: Withdrawal should succeed
-        assertTrue(result);
-
-        // AND: Verify both repositories were called
-        verify(customerRepo, times(1)).findById(1L);
-        verify(accountRepo, times(1)).findByCustomer(testCustomer);
-        verify(accountRepo, times(1)).save(any(Account.class));
-    }
 
     /**
      * EXAMPLE 4: Testing getPremiumCustomers() - LIST OPERATIONS

@@ -1,9 +1,7 @@
 package com.example.demo.model;
+import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import jakarta.persistence.*;
-
-@Document(collection = "accounts")
 public abstract class Account {
 
     @Id

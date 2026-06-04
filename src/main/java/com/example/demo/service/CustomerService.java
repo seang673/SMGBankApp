@@ -26,7 +26,7 @@ public class CustomerService {
         return customerRepository.findAll();
     }
 
-    public Customer getCustomer(Long id) {
+    public Customer getCustomer(String id) {
         return customerRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
     }
@@ -45,23 +45,23 @@ public class CustomerService {
         return customerRepository.save(customer);
     }
 
-    public Customer updateCustomer(Long id, String name) {
+    public Customer updateCustomer(String id, String name) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
         customer.setName(name);
         return customerRepository.save(customer);
     }
 
-    public void deleteCustomer(Long id) {
+    public void deleteCustomer(String id) {
         Customer customer = customerRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
         customerRepository.delete(customer);
     }
 
-    public Account deposit(Long customerId, double amount) {
+    public Account deposit(String customerId, double amount) {
         Customer customer = customerRepository.findById(customerId)
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
-        Account account = accountRepository.findByCustomer(customer)
+        Account account = accountRepository.findByCustomerId(customerId)
                 .stream()
                 .findFirst()
                 .orElseThrow(() -> new RuntimeException("Account not found for customer"));
@@ -69,10 +69,10 @@ public class CustomerService {
         return accountRepository.save(account);
     }
 
-    public boolean withdraw(Long customerId, double amount) {
+    public boolean withdraw(String customerId, double amount) {
         Customer customer = customerRepository.findById(customerId)
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
-        Account account = accountRepository.findByCustomer(customer)
+        Account account = accountRepository.findByCustomerId(customerId)
                 .stream()
                 .findFirst()
                 .orElseThrow(() -> new RuntimeException("Account not found for customer"));

@@ -2,9 +2,7 @@ package com.example.demo.model;
 
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import jakarta.persistence.Entity;
-
-@Document(collection = "savings_accounts")
+@Document(collection = "accounts")
 public class SavingsAccount extends Account {
     private double interestRate;
 

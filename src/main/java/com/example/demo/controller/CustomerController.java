@@ -27,7 +27,7 @@ public class CustomerController {
         return ResponseEntity.ok(customerService.getAllCustomers());
     }
     @GetMapping("/{id}")
-    public ResponseEntity<?> getCustomer(@PathVariable Long id) {
+    public ResponseEntity<?> getCustomer(@PathVariable String id) {
         return ResponseEntity.ok(customerService.getCustomer(id));
     }
     @GetMapping("/{name}")
@@ -43,22 +43,22 @@ public class CustomerController {
         return ResponseEntity.ok(customerService.createCustomer(name));
     }
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateCustomer(@PathVariable Long id, @RequestParam String name) {
+    public ResponseEntity<?> updateCustomer(@PathVariable String id, @RequestParam String name) {
         return ResponseEntity.ok(customerService.updateCustomer(id, name));
     }
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteCustomer(@PathVariable Long id) {
+    public ResponseEntity<?> deleteCustomer(@PathVariable String id) {
         customerService.deleteCustomer(id);
         return ResponseEntity.ok("Customer deleted");
     }
 
     @PostMapping("/{id}/deposit")
-    public ResponseEntity<?> deposit(@PathVariable Long id, @RequestParam double amount) {
+    public ResponseEntity<?> deposit(@PathVariable String id, @RequestParam double amount) {
         return ResponseEntity.ok(customerService.deposit(id, amount));
     }
 
     @PostMapping("/{id}/withdraw")
-    public ResponseEntity<?> withdraw(@PathVariable Long id, @RequestParam double amount) {
+    public ResponseEntity<?> withdraw(@PathVariable String id, @RequestParam double amount) {
         boolean ok = customerService.withdraw(id, amount);
         if (ok) return ResponseEntity.ok("Withdrawal successful");
         else return ResponseEntity.badRequest().body("Withdrawal denied");
